@@ -1,0 +1,44 @@
+services:
+  archiver:
+    build: .
+    container_name: pyramidiarchive-daemon
+    networks:
+      - pyramidiarchive
+    environment:
+      - PYRAMIDIARCHIVE_SEED=${PYRAMIDIARCHIVE_SEED:-0}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    image: docker.io/library/nginx:alpine
+    container_name: pyramidiarchive-web
+    networks:
+      - pyramidiarchive
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+    restart: unless-stopped
+
+  caddy:
+    image: docker.io/library/caddy:alpine
+    container_name: caddy
+    networks:
+      - pyramidiarchive
+    ports:
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+    restart: unless-stopped
+
+networks:
+  pyramidiarchive:
+    name: pyramidiarchive
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:

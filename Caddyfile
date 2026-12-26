@@ -1,0 +1,3 @@
+pyramidi.dyyni.org {
+    reverse_proxy frontend:80
+}
