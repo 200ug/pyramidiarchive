@@ -140,9 +140,10 @@ function syncGridAfterSolve(size) {
     const members = unsolved.filter((word) => word.group === size)
     const others = unsolved.filter((word) => word.group !== size)
     const targetRow = size - 1
+    const group = state.groups.get(size)
 
     state.solved[targetRow] = {
-        title: state.groups.get(size).title,
+        title: group ? group.title : "",
         words: members.map((word) => wordPlain(word.raw))
     }
     state.grid[targetRow] = members
