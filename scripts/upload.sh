@@ -8,6 +8,7 @@ if [ -z "$1" ]; then
 fi
 
 rsync -avz --delete \
+    --exclude .git \
     --exclude .morgul \
     --exclude bin \
     --exclude data \
