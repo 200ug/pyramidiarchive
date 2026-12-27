@@ -2,10 +2,26 @@
 
 Archives the daily YLE Sanapyramidi game to `data/<year>/<month>/<day>/daily.json`.
 
----
+## Deployment
 
-Rootless podman requires this to `/etc/sysctl.d/99-unprivileged-ports.conf` for binding port to <1024:
+On server:
+
+```bash
+echo 'CLOUDFLARE_API_TOKEN=...' > .env
+./scripts/pod.sh  # optionally set COMPOSE=podman-compose
+```
+
+From local:
+
+```bash
+./scripts/upload.sh user@host:/path/to/remote/pyramidiarchive/
+```
+
+CF deployments need an API token with `Read & Edit` for `DNS & Zones: Zone` for the deployment domain zone (at `My profile` -> `API credentials`).
+
+For rootless podman to be able to bind to <1024 ports, add the following line to `/etc/sysctl.d/99-unprivileged-ports.conf`:
 
 ```
 net.ipv4.ip_unprivileged_port_start=0
 ```
+
