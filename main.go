@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"log"
@@ -24,7 +25,6 @@ func ensure_dirs(t time.Time, d string) string {
 	if err := os.MkdirAll(fp, os.ModePerm); err != nil {
 		log.Fatalln(err)
 	}
-
 	return fp
 }
 
@@ -59,6 +59,14 @@ func fetchDaily(ctx context.Context) ([]byte, error) {
 func run(baseDir string) {
 	t := time.Now()
 	dayDir := ensure_dirs(t, baseDir)
+	fp := filepath.Join(dayDir, DAILY_FILE_NAME)
+
+	if _, err := os.Stat(fp); err == nil {
+		log.Printf("daily.json already exists for %s", dayDir)
+		return
+	} else if !errors.Is(err, os.ErrNotExist) {
+		log.Fatalln(err)
+	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
@@ -68,7 +76,6 @@ func run(baseDir string) {
 		log.Fatalln(err)
 	}
 
-	fp := filepath.Join(dayDir, DAILY_FILE_NAME)
 	if err := os.WriteFile(fp, body, 0o644); err != nil {
 		log.Fatalln(err)
 	}
