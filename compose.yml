@@ -20,10 +20,13 @@ services:
     restart: unless-stopped
 
   caddy:
-    image: docker.io/library/caddy:alpine
+    build:
+      context: ./caddy
     container_name: caddy
     networks:
       - pyramidiarchive
+    environment:
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
     ports:
       - "443:443"
     volumes:
