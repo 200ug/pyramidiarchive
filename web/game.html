@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanapyramidi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <p><a href="./">Kaikki pelit</a></p>
+    <h1>Sanapyramidi</h1>
+    <p id="message">Ladataan...</p>
+
+    <section id="game" hidden>
+        <div id="board"></div>
+        <p id="status" role="status" aria-live="polite"></p>
+        <p>Virheitä jäljellä: <span id="mistake-dots" aria-hidden="true"></span></p>
+        <div id="controls">
+            <button id="hint" type="button">Vihje <span id="hint-count">3</span></button>
+            <button id="reset" type="button">Tyhjennä</button>
+            <button id="check" type="button">Tarkista</button>
+        </div>
+    </section>
+
+    <script src="game.js"></script>
+</body>
+</html>

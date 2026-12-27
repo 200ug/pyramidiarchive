@@ -1,0 +1,16 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: #111; color: #eee; }
+a { color: #8cf; }
+#board { width: max-content; padding: 1rem; }
+.row { display: flex; justify-content: center; }
+.tile { width: 4.5rem; height: 4.5rem; margin: -1px; border: 2px solid #666; border-radius: 0; background: #111; color: #eee; }
+.tile.sel-1, .row-1 { background: #3a2d34; }
+.tile.sel-2, .row-2 { background: #3b3728; }
+.tile.sel-3, .row-3 { background: #293a33; }
+.tile.sel-4, .row-4 { background: #283644; }
+.tile.sel-5, .row-5 { background: #352d40; }
+.hint-1, .hint-2, .hint-3 { background: #333; }
+.solved { display: flex; flex-direction: column; align-items: center; justify-content: center; width: calc(var(--n) * 4.5rem - 2px); height: 4.5rem; margin: -1px; padding: 2px 4px; border: 2px solid #666; border-radius: 0; font-size: 11px; line-height: 1.1; text-align: center; overflow-wrap: anywhere; overflow: hidden; }
+.dot { display: inline-block; width: .7rem; height: .7rem; margin: 0 2px; border: 1px solid; border-radius: 50%; background: currentColor; }
+.dot.used { background: transparent; }
