@@ -1,4 +1,4 @@
-<h1><img src="web/favicon.svg" alt="" width="36" height="36" align="middle" /> Pyramidiarchive</h1>
+<h1><img src="web/favicon.svg" alt="" width="50" height="50" align="top" style="vertical-align: middle;" /> Pyramidiarchive</h1>
 
 Archives the daily YLE Sanapyramidi game to `data/<year>/<month>/<day>/daily.json`.
 
