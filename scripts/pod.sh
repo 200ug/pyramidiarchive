@@ -8,7 +8,7 @@ COMPOSE="${COMPOSE:-podman compose}"
 
 $COMPOSE down || true
 pkill aardvark-dns || true
-$COMPOSE up -d --build
+$COMPOSE up -d --build || exit 1
 
 for i in $(seq 1 30); do
     if podman exec caddy wget -qO- http://frontend:80 >/dev/null 2>&1; then

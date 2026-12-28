@@ -2,6 +2,8 @@
 
 # immediately fetches today's item, if SEED=1 is set (false by default)
 
+cd /app || exit 1
+
 DATA_DIR="/app/data"
 SEED="${PYRAMIDIARCHIVE_SEED:-0}"
 
